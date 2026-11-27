@@ -210,4 +210,80 @@ async function loadReminders() {
     }
 }
 
+
+/* ==============================
+   REMINDER NOTIFICATION FUNCTION
+============================== */
+
+// Store reminders that have already been notified
+const notifiedReminders = new Set(
+    JSON.parse(localStorage.getItem("notifiedReminders") || "[]")
+);
+
+// Request permission to display notifications
+document.addEventListener("click", function () {
+    if ("Notification" in window &&
+        Notification.permission === "default") {
+        Notification.requestPermission();
+    }
+}, { once: true });
+
+// Check if any reminder has reached its scheduled time
+function checkReminders() {
+    const now = new Date();
+
+    reminders.forEach(function (reminder) {
+
+        // Ignore completed reminders
+        if (reminder.completed) {
+            return;
+        }
+
+        const scheduledTime = new Date(
+            `${reminder.date}T${reminder.time}`
+        );
+
+        const notificationId =
+            `${reminder.id}-${reminder.date}-${reminder.time}`;
+
+        // Check if the reminder is due
+        if (
+            now >= scheduledTime &&
+            now - scheduledTime < 60000 &&
+            !notifiedReminders.has(notificationId)
+        ) {
+            notifiedReminders.add(notificationId);
+
+            localStorage.setItem(
+                "notifiedReminders",
+                JSON.stringify([...notifiedReminders])
+            );
+
+            showNotification(reminder);
+        }
+    });
+}
+
+// Display the reminder notification
+function showNotification(reminder) {
+    if (
+        "Notification" in window &&
+        Notification.permission === "granted"
+    ) {
+        new Notification("Reminder: " + reminder.title, {
+            body: reminder.notes || "Your scheduled reminder is due."
+        });
+    } else {
+        alert(
+            "Reminder: " + reminder.title +
+            "\n" + (reminder.notes || "Your reminder is due.")
+        );
+    }
+}
+
+// Check reminders every second
+setInterval(checkReminders, 1000);
+
+
+
 loadReminders();
