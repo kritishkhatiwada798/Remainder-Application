@@ -1,0 +1,791 @@
+/* =========================
+   1. GENERAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7257e8;
+    --primary-dark: #5b40ce;
+    --primary-light: #eeeaff;
+
+    --background: #f7f7fb;
+    --white: #ffffff;
+
+    --text-dark: #24243a;
+    --text-light: #88889b;
+    --border: #e9e9f0;
+
+    --green: #20a779;
+    --orange: #e99a38;
+    --blue: #4889df;
+    --red: #e65d6a;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+
+/* =========================
+   2. MAIN LAYOUT
+========================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   3. SIDEBAR
+========================= */
+
+.sidebar {
+    width: 250px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    padding-left: 5px;
+}
+
+.logo-icon {
+    background: var(--primary);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo h2 {
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.nav-heading {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    margin: 0 0 15px 10px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #77778a;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.nav-link span:first-child {
+    font-size: 18px;
+}
+
+.nav-link:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.category-section {
+    margin-top: 35px;
+}
+
+.category-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.category-heading button {
+    background: none;
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.category-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.work {
+    background: #e99a38;
+}
+
+.personal {
+    background: #e76e8c;
+}
+
+.study {
+    background: #4889df;
+}
+
+.health {
+    background: #20a779;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 10px 0;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-bottom p {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.sidebar-bottom small {
+    color: var(--text-light);
+}
+
+
+/* =========================
+   4. MAIN CONTENT
+========================= */
+
+.main-content {
+    flex: 1;
+    padding: 35px 45px;
+    min-width: 0;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.welcome-text {
+    color: var(--text-light);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.top-header h1 {
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.current-date {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--white);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+
+/* =========================
+   5. BUTTONS
+========================= */
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: #f0f0f5;
+    color: #555568;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.secondary-btn:hover {
+    background: #e6e6ef;
+}
+
+
+/* =========================
+   6. STATISTICS CARDS
+========================= */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(30, 30, 60, 0.06);
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.stat-icon.purple {
+    color: var(--primary);
+    background: #eeeaff;
+}
+
+.stat-icon.orange {
+    color: var(--orange);
+    background: #fff3e4;
+}
+
+.stat-icon.blue {
+    color: var(--blue);
+    background: #eaf3ff;
+}
+
+.stat-icon.green {
+    color: var(--green);
+    background: #e5f8f0;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+}
+
+
+/* =========================
+   7. REMINDER SECTION
+========================= */
+
+.reminder-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.section-header p {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+
+/* =========================
+   8. SEARCH AND FILTERS
+========================= */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 13px;
+    min-width: 150px;
+}
+
+.search-box span {
+    font-size: 22px;
+    color: var(--text-light);
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 13px 0;
+    font-size: 13px;
+}
+
+.toolbar select {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 13px;
+    border-radius: 9px;
+    color: #66667a;
+    font-size: 13px;
+    outline: none;
+}
+
+
+/* =========================
+   9. REMINDER CARDS
+========================= */
+
+.reminder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.reminder-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    transition: 0.2s;
+}
+
+.reminder-card:hover {
+    border-color: #c8bfff;
+    background: #fdfcff;
+}
+
+.reminder-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.reminder-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.reminder-info p {
+    color: var(--text-light);
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.reminder-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+.priority {
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.priority.High {
+    color: #d84c5a;
+    background: #ffeaec;
+}
+
+.priority.Medium {
+    color: #d18b28;
+    background: #fff4e3;
+}
+
+.priority.Low {
+    color: #239b70;
+    background: #e5f8f0;
+}
+
+.reminder-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.reminder-actions button {
+    background: #f3f2f8;
+    padding: 9px 11px;
+    border-radius: 7px;
+    color: #66667a;
+    transition: 0.2s;
+}
+
+.reminder-actions button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.reminder-card.completed {
+    opacity: 0.6;
+}
+
+.reminder-card.completed h3 {
+    text-decoration: line-through;
+}
+
+
+/* =========================
+   10. EMPTY STATE
+========================= */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 20px;
+    color: var(--text-light);
+}
+
+.empty-state h3 {
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 13px;
+}
+
+
+/* =========================
+   11. MODALS
+========================= */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 25, 45, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.small-modal {
+    max-width: 420px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.modal-header p {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.close-btn {
+    background: #f2f2f7;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 22px;
+    color: #777;
+}
+
+.close-btn:hover {
+    background: #ffe8e8;
+    color: var(--red);
+}
+
+
+/* =========================
+   12. FORM ELEMENTS
+========================= */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 19px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #555568;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    background: white;
+    color: var(--text-dark);
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(114, 87, 232, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+
+/* =========================
+   13. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+        z-index: 500;
+        transition: 0.3s;
+        box-shadow: 5px 0 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 25px 18px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .top-header h1 {
+        font-size: 23px;
+    }
+
+    .primary-btn {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .reminder-section {
+        padding: 18px;
+    }
+
+    .reminder-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reminder-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .stats-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+    }
+
+    .stat-card p {
+        font-size: 10px;
+    }
+
+    .top-header {
+        align-items: flex-start;
+    }
+
+    .top-header h1 {
+        font-size: 20px;
+    }
+
+    .header-left {
+        gap: 9px;
+    }
+
+    .toolbar select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}

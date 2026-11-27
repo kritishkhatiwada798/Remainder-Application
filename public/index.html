@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminder App</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <h2>Remainder</h2>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">MENU</p>
+
+                <a href="#" class="nav-link active" data-filter="all">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-filter="today">
+                    <span>☀</span> Today
+                </a>
+
+                <a href="#" class="nav-link" data-filter="upcoming">
+                    <span>▣</span> Upcoming
+                </a>
+
+                <a href="#" class="nav-link" data-filter="completed">
+                    <span>✓</span> Completed
+                </a>
+
+                <div class="category-section">
+                    <div class="category-heading">
+                        <p class="nav-heading">CATEGORIES</p>
+                        <button id="addCategoryBtn" title="Add category">+</button>
+                    </div>
+
+                    <div id="categoryList">
+                        <a href="#" class="nav-link category-link" data-filter="category:Work">
+                            <span class="category-dot work"></span> Work
+                        </a>
+
+                        <a href="#" class="nav-link category-link" data-filter="category:Personal">
+                            <span class="category-dot personal"></span> Personal
+                        </a>
+
+                        <a href="#" class="nav-link category-link" data-filter="category:Study">
+                            <span class="category-dot study"></span> Study
+                        </a>
+
+                        <a href="#" class="nav-link category-link" data-filter="category:Health">
+                            <span class="category-dot health"></span> Health
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Stay organised.</p>
+                <small>One task at a time.</small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <div class="header-left">
+                    <button id="menuToggle" class="menu-toggle">☰</button>
+
+                    <div>
+                        <p class="welcome-text">Welcome back!</p>
+                        <h1>My Dashboard</h1>
+                        <p id="currentDate" class="current-date"></p>
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="newReminderBtn">
+                    + New Reminder
+                </button>
+
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <div>
+                        <p>Total Reminders</p>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">☀</div>
+                    <div>
+                        <p>Due Today</p>
+                        <h2 id="todayCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <p>Upcoming</p>
+                        <h2 id="upcomingCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Reminder Section -->
+            <section class="reminder-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2 id="sectionTitle">All Reminders</h2>
+                        <p>Manage your tasks and stay on track.</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="searchInput" placeholder="Search reminders...">
+                    </div>
+
+                    <select id="priorityFilter">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="date-asc">Oldest First</option>
+                        <option value="date-desc">Newest First</option>
+                    </select>
+
+                </div>
+
+                <!-- Reminder Cards -->
+                <div id="reminderList" class="reminder-list">
+
+                    <!-- JavaScript will display reminders here -->
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add / Edit Reminder Modal -->
+    <div class="modal" id="reminderModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">New Reminder</h2>
+                    <p>Add a new reminder to your list.</p>
+                </div>
+
+                <button class="close-btn" id="closeReminderModal">×</button>
+            </div>
+
+            <form id="reminderForm">
+
+                <input type="hidden" id="reminderId">
+
+                <div class="form-group">
+                    <label for="reminderTitle">Reminder Title *</label>
+                    <input type="text" id="reminderTitle" placeholder="What do you need to remember?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderNotes">Notes</label>
+                    <textarea id="reminderNotes" rows="3" placeholder="Add some details..."></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="reminderDate">Date *</label>
+                        <input type="date" id="reminderDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reminderTime">Time *</label>
+                        <input type="time" id="reminderTime" required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="reminderPriority">Priority</label>
+                        <select id="reminderPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reminderCategory">Category</label>
+                        <select id="reminderCategory">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelReminder">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save Reminder
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Add Category Modal -->
+    <div class="modal" id="categoryModal">
+
+        <div class="modal-content small-modal">
+
+            <div class="modal-header">
+                <h2>New Category</h2>
+
+                <button class="close-btn" id="closeCategoryModal">×</button>
+            </div>
+
+            <form id="categoryForm">
+
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" placeholder="Enter category name" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelCategory">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Add Category
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
