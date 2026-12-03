@@ -1,0 +1,36 @@
+# Local SQLite database and sidecar files
+reminders.db
+reminders.db-journal
+reminders.db-wal
+reminders.db-shm
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and caches
+node_modules/
+.deno/
+coverage/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python caches from older test versions
+__pycache__/
+*.pyc

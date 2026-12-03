@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reminder App</title>
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2">
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <main id="authScreen" class="auth-screen" hidden>
+        <section class="auth-intro">
+            <div class="logo"><span class="logo-icon">✓</span>
+                <h2>Remainder</h2>
+            </div>
+            <div class="auth-intro-copy"><span class="auth-eyebrow">YOUR DAY, ORGANISED</span>
+                <h1>Make time for what matters.</h1>
+                <p>Stay on top of your tasks, deadlines and everyday plans with reminders that work for you.</p>
+                <div class="auth-feature"><span>✓</span> Personal reminders and priorities</div>
+                <div class="auth-feature"><span>✓</span> Live countdowns and alarms</div>
+                <div class="auth-feature"><span>✓</span> Your own private dashboard</div>
+            </div><small>One task at a time.</small>
+        </section>
+        <section class="auth-form-side">
+            <div class="auth-card">
+                <div class="auth-tabs" aria-label="Account options">
+                    <button type="button" id="loginTab" aria-pressed="true">Log in</button>
+                    <button type="button" id="registerTab" aria-pressed="false">Create profile</button>
+                </div>
+                <h2 id="authTitle">Welcome back</h2>
+                <p id="authDescription">Log in to access your personal reminders.</p>
+                <form id="authForm">
+                    <div class="form-group" id="nameField" hidden><label for="profileName">Full name</label><input
+                            id="profileName" name="name" autocomplete="name" maxlength="80" placeholder="Your name">
+                    </div>
+                    <div class="form-group"><label for="profileEmail">Email address</label><input id="profileEmail"
+                            name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com"
+                            required></div>
+                    <div class="form-group"><label for="profilePassword">Password</label>
+                        <div class="password-field"><input id="profilePassword" name="password" type="password"
+                                spellcheck="false" autocapitalize="none" autocomplete="current-password" maxlength="128"
+                                placeholder="Enter your password" required><button type="button" class="password-toggle"
+                                aria-controls="profilePassword" data-password-label="password"
+                                aria-label="Show password" title="Show password"><svg class="eye-open"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                    focusable="false">
+                                    <path
+                                        d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.4 0 10 7 10 7a19 19 0 0 1-3 3.8M6.3 6.3A19 19 0 0 0 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                                </svg></button></div><small id="passwordHelp" class="password-help" hidden>Use at least
+                            8 characters.</small>
+                    </div>
+                    <div class="form-group" id="confirmField" hidden><label for="confirmPassword">Confirm
+                            password</label>
+                        <div class="password-field"><input id="confirmPassword" type="password" spellcheck="false"
+                                autocapitalize="none" autocomplete="new-password" maxlength="128"
+                                placeholder="Repeat your password"><button type="button" class="password-toggle"
+                                aria-controls="confirmPassword" data-password-label="confirmation password"
+                                aria-label="Show confirmation password" title="Show confirmation password"><svg
+                                    class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                    focusable="false">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                    focusable="false">
+                                    <path
+                                        d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.4 0 10 7 10 7a19 19 0 0 1-3 3.8M6.3 6.3A19 19 0 0 0 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                                </svg></button></div>
+                    </div>
+                    <p id="authError" role="alert"></p>
+                    <button id="authSubmit" class="primary-btn" type="submit">Log in</button>
+                </form>
+                <p class="auth-switch"><span id="authSwitchText">New to Remainder?</span> <button type="button"
+                        id="authSwitch">Create a profile</button></p>
+            </div>
+        </section>
+    </main>
+    <div id="authLoading" class="auth-loading" role="status">Loading your workspace…</div>
+    <div class="app-container" id="dashboard" hidden>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <h2>Remainder</h2>
+            </div>
+
+            <nav class="navigation">
+                <p class="nav-heading">MENU</p>
+
+                <a href="#" class="nav-link active" data-filter="all">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-filter="today">
+                    <span>☀</span> Today
+                </a>
+
+                <a href="#" class="nav-link" data-filter="upcoming">
+                    <span>▣</span> Upcoming
+                </a>
+
+                <a href="#" class="nav-link" data-filter="calendar">
+                    <svg class="calendar-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                        <path d="M7 3v4m10-4v4M3 10h18" />
+                    </svg> Calendar
+                </a>
+
+                <a href="#" class="nav-link" data-filter="completed">
+                    <span>✓</span> Completed
+                </a>
+
+                <div class="category-section">
+                    <div class="category-heading">
+                        <p class="nav-heading">CATEGORIES</p>
+                        <button id="addCategoryBtn" title="Add category">+</button>
+                    </div>
+
+                    <div id="categoryList">
+                        <a href="#" class="nav-link category-link" data-filter="category:Work">
+                            <span class="category-dot work"></span> Work
+                        </a>
+
+                        <a href="#" class="nav-link category-link" data-filter="category:Personal">
+                            <span class="category-dot personal"></span> Personal
+                        </a>
+
+                        <a href="#" class="nav-link category-link" data-filter="category:Study">
+                            <span class="category-dot study"></span> Study
+                        </a>
+
+                        <a href="#" class="nav-link category-link" data-filter="category:Health">
+                            <span class="category-dot health"></span> Health
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Stay organised.</p>
+                <small>One task at a time.</small>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="top-header">
+
+                <div class="header-left">
+                    <button type="button" id="menuToggle" class="menu-toggle" aria-label="Toggle navigation"
+                        aria-expanded="false" aria-controls="sidebar">☰</button>
+
+                    <div>
+                        <p class="welcome-text" id="welcomeName">Welcome back!</p>
+                        <h1 id="pageTitle">My Dashboard</h1>
+                        <p id="currentDate" class="current-date"></p>
+                    </div>
+                </div>
+
+                <div class="account-controls" aria-label="Account controls" role="group">
+                    <button type="button" class="account-panel" id="accountSettingsBtn"
+                        aria-label="Open account settings" aria-haspopup="dialog" aria-controls="settingsDialog"><span
+                            class="account-avatar" id="accountAvatar" aria-hidden="true"></span><span
+                            class="account-info"><strong id="accountName"></strong></span><span class="account-gear"
+                            aria-hidden="true">&#9881;</span></button>
+                </div>
+
+                <button class="primary-btn" id="newReminderBtn">
+                    + New Reminder
+                </button>
+
+            </header>
+
+            <!-- One next-alarm panel, independent of list filters. -->
+            <section id="nextReminderPanel" class="next-reminder-panel" aria-labelledby="nextReminderLabel" hidden>
+                <div class="next-reminder-main">
+                    <div class="next-reminder-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>
+                    </div>
+                    <div class="next-reminder-info">
+                        <p id="nextReminderLabel" class="next-reminder-label">Next reminder</p>
+                        <h2 id="nextReminderTitle"></h2>
+                        <p id="nextReminderWhen" class="next-reminder-when"></p>
+                    </div>
+                </div>
+                <div id="nextReminderTimer" class="next-reminder-timer" hidden>
+                    <p id="nextReminderCountdown" class="next-reminder-countdown" role="timer" aria-live="off"></p>
+                    <p id="nextReminderTimerLabel" class="next-reminder-timer-label">Time remaining</p>
+                </div>
+            </section>
+
+            <p id="appStatus" class="app-status" role="status"></p>
+
+            <!-- Statistics -->
+            <section class="stats-container" id="dashboardStats">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▦</div>
+                    <div>
+                        <p>Total Reminders</p>
+                        <h2 id="totalCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">☀</div>
+                    <div>
+                        <p>Due Today</p>
+                        <h2 id="todayCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <p>Upcoming</p>
+                        <h2 id="upcomingCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedCount">0</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Calendar: only the signed-in account's pending reminders. -->
+            <section id="calendarSection" class="calendar-section" hidden aria-label="Reminder calendar">
+                <div class="calendar-card">
+                    <div class="calendar-top">
+                        <div>
+                            <h2 id="calendarMonth" aria-live="polite"></h2>
+                            <p>Choose a date to view its reminders.</p>
+                        </div>
+                        <div class="calendar-controls">
+                            <button type="button" id="calendarPrev" aria-label="Previous month">&#8249;</button>
+                            <button type="button" id="calendarToday">Today</button>
+                            <button type="button" id="calendarNext" aria-label="Next month">&#8250;</button>
+                        </div>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                    </div>
+                    <div id="calendarDays" class="calendar-days" role="group" aria-labelledby="calendarMonth"></div>
+                    <div class="calendar-legend"><span><i class="calendar-legend-filled"></i> Pending
+                            reminders</span><span><i class="calendar-legend-today"></i> Today</span><span><i
+                                class="calendar-legend-selected"></i> Selected date</span></div>
+                </div>
+                <section class="calendar-card calendar-agenda" aria-labelledby="calendarDateTitle">
+                    <div class="calendar-top">
+                        <div>
+                            <h2 id="calendarDateTitle"></h2>
+                            <p id="calendarDateCount" aria-live="polite"></p>
+                        </div><button type="button" class="secondary-btn" id="calendarAdd">+ Add reminder</button>
+                    </div>
+                    <div id="calendarReminders" class="reminder-list"></div>
+                </section>
+            </section>
+
+            <!-- Reminder Section -->
+            <section class="reminder-section" id="listSection">
+
+                <div class="section-header">
+                    <div>
+                        <h2 id="sectionTitle">All Reminders</h2>
+                        <p>Manage your tasks and stay on track.</p>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="searchInput" aria-label="Search reminders"
+                            placeholder="Search reminders...">
+                    </div>
+
+                    <select id="priorityFilter" aria-label="Filter by priority">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High Priority</option>
+                        <option value="Medium">Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <select id="sortFilter" aria-label="Sort reminders">
+                        <option value="priority-desc">High Priority First</option>
+                        <option value="priority-asc">Low Priority First</option>
+                        <option value="date-asc">Earliest Due First</option>
+                        <option value="date-desc">Latest Due First</option>
+                    </select>
+                    <select id="groupFilter" aria-label="Group reminders">
+                        <option value="priority">Group by Priority</option>
+                        <option value="category">Group by Category</option>
+                        <option value="none">No Grouping</option>
+                    </select>
+
+                </div>
+
+                <!-- Reminder Cards -->
+                <div id="reminderList" class="reminder-list">
+
+                    <!-- JavaScript will display reminders here -->
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add / Edit Reminder Modal -->
+    <dialog class="modal" id="reminderModal" aria-labelledby="modalTitle">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">New Reminder</h2>
+                    <p>Add a new reminder to your list.</p>
+                </div>
+
+                <button type="button" class="close-btn" id="closeReminderModal"
+                    aria-label="Close reminder editor">×</button>
+            </div>
+
+            <form id="reminderForm">
+
+                <input type="hidden" id="reminderId">
+                <input type="hidden" id="reminderRevision">
+
+                <div class="form-group">
+                    <label for="reminderTitle">Reminder Title *</label>
+                    <input type="text" id="reminderTitle" placeholder="What do you need to remember?" maxlength="200"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reminderNotes">Notes</label>
+                    <textarea id="reminderNotes" rows="3" placeholder="Add some details..."
+                        maxlength="10000"></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="reminderDate">Date *</label>
+                        <input type="date" id="reminderDate" min="0001-01-01" max="9999-12-31" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reminderTime">Time *</label>
+                        <input type="time" id="reminderTime" required>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="reminderPriority">Priority</label>
+                        <select id="reminderPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reminderCategory">Category</label>
+                        <select id="reminderCategory">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Study">Study</option>
+                            <option value="Health">Health</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p id="reminderError" class="form-error" role="alert"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelReminder">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save Reminder
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Add Category Modal -->
+    <dialog class="modal" id="categoryModal" aria-labelledby="categoryModalTitle">
+
+        <div class="modal-content small-modal">
+
+            <div class="modal-header">
+                <h2 id="categoryModalTitle">New Category</h2>
+
+                <button type="button" class="close-btn" id="closeCategoryModal"
+                    aria-label="Close category editor">×</button>
+            </div>
+
+            <form id="categoryForm">
+
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" placeholder="Enter category name" maxlength="80" required>
+                </div>
+
+                <p id="categoryError" class="form-error" role="alert"></p>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelCategory">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Add Category
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <dialog id="settingsDialog" class="settings-dialog" aria-labelledby="settingsTitle">
+        <header class="settings-header">
+            <div>
+                <h2 id="settingsTitle">Account settings</h2>
+                <p>Personalise your profile and reminders.</p>
+            </div><button type="button" class="close-btn" id="closeSettings" aria-label="Close account settings"
+                autofocus>&times;</button>
+        </header>
+        <form id="settingsForm" class="settings-section">
+            <h3>Profile</h3>
+            <div class="settings-photo"><span class="account-avatar settings-avatar" id="settingsAvatar"
+                    aria-hidden="true"></span>
+                <div><label class="photo-label" for="avatarFile">Choose profile image</label><input id="avatarFile"
+                        type="file" accept="image/jpeg,image/png,image/webp"><button type="button" class="text-btn"
+                        id="removeAvatar">Remove image</button><small>JPG, PNG or WebP, up to 5 MB.</small></div>
+            </div>
+            <div class="form-group"><label for="settingsName">Display name</label><input id="settingsName" required
+                    maxlength="80" autocomplete="name"></div>
+            <div class="form-group"><label for="settingsEmail">Email (login address)</label><input id="settingsEmail"
+                    type="email" readonly></div>
+            <button type="button" class="settings-option" id="showAlarmPreferences" aria-expanded="false"
+                aria-controls="alarmPreferences"><span>Alarm preferences</span><span class="option-chevron"
+                    aria-hidden="true">&#8250;</span></button>
+            <div id="alarmPreferences" class="settings-detail" hidden>
+                <p class="settings-help">Choose the sound used for your reminders. These settings follow your account.
+                </p>
+                <div class="form-group"><label for="alarmTone">Alarm sound</label><select id="alarmTone">
+                        <option value="classic">Classic beeps</option>
+                        <option value="gentle">Gentle melody</option>
+                        <option value="digital">Digital pulse</option>
+                        <option value="chime">Chime</option>
+                    </select></div>
+                <div class="form-group"><label for="alarmVolume">Volume <output id="volumeValue"
+                            for="alarmVolume">70%</output></label><input id="alarmVolume" type="range" min="0" max="100"
+                        value="70"><small>0% keeps the alarm popup silent.</small></div>
+                <button type="button" class="secondary-btn" id="previewTone">Preview sound</button>
+            </div>
+            <p id="settingsMessage" class="settings-message" role="status"></p><button type="submit" class="primary-btn"
+                id="saveSettings">Save changes</button>
+        </form>
+        <section class="settings-section account-actions" aria-labelledby="accountActionsTitle">
+            <h3 id="accountActionsTitle">Account actions</h3>
+            <button type="button" class="settings-option" id="showPasswordForm" aria-expanded="false"
+                aria-controls="passwordForm"><span>Change password</span><span class="option-chevron"
+                    aria-hidden="true">&#8250;</span></button>
+            <form id="passwordForm" class="settings-detail" hidden>
+                <p class="settings-help">Changing your password signs out your other sessions.</p>
+                <div class="form-group"><label for="currentPassword">Current password</label>
+                    <div class="password-field"><input id="currentPassword" type="password" spellcheck="false"
+                            autocapitalize="none" required maxlength="128" autocomplete="current-password"><button
+                            type="button" class="password-toggle" aria-controls="currentPassword"
+                            data-password-label="current password" aria-label="Show current password"
+                            title="Show current password"><svg class="eye-open" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.4 0 10 7 10 7a19 19 0 0 1-3 3.8M6.3 6.3A19 19 0 0 0 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                            </svg></button></div>
+                </div>
+                <div class="form-group"><label for="newPassword">New password</label>
+                    <div class="password-field"><input id="newPassword" type="password" spellcheck="false"
+                            autocapitalize="none" required minlength="8" maxlength="128"
+                            autocomplete="new-password"><button type="button" class="password-toggle"
+                            aria-controls="newPassword" data-password-label="new password"
+                            aria-label="Show new password" title="Show new password"><svg class="eye-open"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.4 0 10 7 10 7a19 19 0 0 1-3 3.8M6.3 6.3A19 19 0 0 0 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                            </svg></button></div>
+                </div>
+                <div class="form-group"><label for="repeatPassword">Confirm new password</label>
+                    <div class="password-field"><input id="repeatPassword" type="password" spellcheck="false"
+                            autocapitalize="none" required minlength="8" maxlength="128"
+                            autocomplete="new-password"><button type="button" class="password-toggle"
+                            aria-controls="repeatPassword" data-password-label="new password confirmation"
+                            aria-label="Show new password confirmation" title="Show new password confirmation"><svg
+                                class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.4 0 10 7 10 7a19 19 0 0 1-3 3.8M6.3 6.3A19 19 0 0 0 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                            </svg></button></div>
+                </div>
+                <p id="passwordMessage" class="settings-message" role="status"></p>
+                <div class="settings-actions"><button type="button" class="secondary-btn"
+                        id="cancelPasswordChange">Cancel</button><button type="submit" class="primary-btn">Change
+                        password</button></div>
+            </form>
+            <button type="button" class="settings-option danger-option" id="showDeleteAccount" aria-expanded="false"
+                aria-controls="deleteAccountForm"><span>Delete account</span><span class="option-chevron"
+                    aria-hidden="true">&#8250;</span></button>
+            <form id="deleteAccountForm" class="settings-detail" hidden>
+                <p class="settings-help">Permanently delete your profile, reminders and saved preferences. This cannot
+                    be undone.</p>
+                <div class="form-group"><label for="deletePassword">Current password</label>
+                    <div class="password-field"><input id="deletePassword" type="password" spellcheck="false"
+                            autocapitalize="none" required maxlength="128" autocomplete="current-password"><button
+                            type="button" class="password-toggle" aria-controls="deletePassword"
+                            data-password-label="account deletion password" aria-label="Show account deletion password"
+                            title="Show account deletion password"><svg class="eye-open" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true" focusable="false">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                                focusable="false">
+                                <path
+                                    d="m3 3 18 18M10.6 5.1A11 11 0 0 1 12 5c6.4 0 10 7 10 7a19 19 0 0 1-3 3.8M6.3 6.3A19 19 0 0 0 2 12s3.6 7 10 7a10.7 10.7 0 0 0 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+                            </svg></button></div>
+                </div>
+                <div class="form-group"><label for="deleteConfirmation">Type DELETE to confirm</label><input
+                        id="deleteConfirmation" required autocomplete="off" pattern="DELETE"></div>
+                <p id="deleteMessage" class="settings-message" role="alert"></p>
+                <div class="settings-actions"><button type="button" class="secondary-btn"
+                        id="cancelDeleteAccount">Cancel</button><button type="submit" class="danger-btn">Permanently
+                        delete account</button></div>
+            </form>
+            <button type="button" class="secondary-btn logout-btn" id="logoutBtn"><svg width="18" height="18"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5m5 5H3m11-8h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5" />
+                </svg> Log out</button>
+            <p id="logoutMessage" class="settings-message" role="alert"></p>
+        </section>
+    </dialog>
+
+    <!-- Alarm dialog: shown independently of the current dashboard filter. -->
+    <dialog id="alarmDialog" class="alarm-dialog" aria-labelledby="alarmTitle" aria-describedby="alarmNotes alarmWhen">
+        <div class="alarm-icon" aria-hidden="true">🔔</div>
+        <p class="alarm-kicker">REMINDER DUE</p>
+        <h2 id="alarmTitle"></h2>
+        <p id="alarmNotes"></p>
+        <p id="alarmWhen" class="alarm-when"></p>
+        <p id="alarmQueue" class="alarm-when"></p>
+        <p id="alarmSoundHint" role="status"></p>
+        <button type="button" id="alarmEnableSound" class="secondary-btn">Enable sound</button>
+        <p id="alarmError" role="alert"></p>
+        <div class="alarm-actions">
+            <button type="button" id="snoozeBtn" class="secondary-btn" autofocus>Snooze 5 min</button>
+            <button type="button" id="dismissBtn" class="primary-btn">Dismiss</button>
+        </div>
+        <small>Dismiss marks this reminder as completed.</small>
+    </dialog>
+
+    <!-- JavaScript -->
+    <script src="/script.js"></script>
+
+</body>
+
+</html>
