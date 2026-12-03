@@ -56,7 +56,7 @@ The server listens locally on port 3000. No separate database server or npm inst
 1. Select **New Reminder**.
 2. Enter the reminder details, including the scheduled date and time.
 3. Choose a priority and category and save the reminder.
-4. Use the dashboard controls to search, filter, sort or group reminders.
+4. Use the dashboard controls to search, filter, sort or group reminders. Search applies to the selected section: completed reminders can be searched in the Completed section.
 5. Use the edit or delete controls to manage existing reminders.
 
 ### Alarms and countdowns
@@ -80,14 +80,15 @@ Select **Change password** to open the password form. Registration and password 
 
 ## Project structure
 
-The following structure assumes the separate JavaScript-only V10 test package has replaced the original `tests` folder.
+The JavaScript-only test suite is included. Source files use consistent indentation and short comments explaining the main functions.
 
 ```text
 Remainder app/
 |-- public/
 |   |-- index.html
 |   |-- style.css
-|   `-- script.js
+|   |-- script.js
+|   `-- favicon.ico
 |-- tests/
 |   |-- remainder-test.js
 |   |-- alarm-api-test.js
@@ -102,11 +103,12 @@ Remainder app/
 |-- auth.js
 |-- reminder-api.js
 |-- server.js
-|-- reminders.db
+|-- .gitignore
+|-- reminders.db (created locally when the server starts)
 |-- deno.json
 |-- deno.lock
 |-- README.md
-`-- TEST_RESULTS.txt
+`-- TEST_RESULTS.md
 ```
 
 `server.js` serves the frontend and routes API requests. `reminder-api.js` handles reminder operations and database integration. `auth.js` handles authentication, sessions and account settings. The frontend communicates with these modules through HTTP API requests.
@@ -117,11 +119,11 @@ SQLite stores reminders, users and login sessions. Reminder records are associat
 
 Custom categories not yet attached to a reminder are stored as account-scoped browser preferences. Categories attached to saved reminders are stored in SQLite.
 
-**Back up `reminders.db` before upgrading.** Stop the server before copying the database. Keep your existing database rather than replacing it with the bundled empty database. Schema updates are applied automatically on startup. When upgrading an older database without accounts, the first registered account inherits previously unowned reminders.
+**Back up `reminders.db` before upgrading.** Stop the server before copying the database. Keep your existing database rather than replacing it. The source package does not contain a database, and Git ignores local SQLite data. Schema updates are applied automatically on startup. When upgrading an older database without accounts, the first registered account inherits previously unowned reminders.
 
 ## Testing
 
-Use the separate `Reminder_App_V10_JavaScript_Tests.zip` package. Replace the original `tests` folder with its `tests` folder and copy `TEST_RESULTS.txt` to the project root. Retain this application README instead of the test package README.
+The included `tests` folder contains JavaScript only. The Deno test and Node.js test suites use separate test databases.
 
 Run the complete Node.js suite from the application root:
 
@@ -153,7 +155,7 @@ No running application server or additional npm packages are required. The tests
 | Review API | Validation, migrations and revision conflicts |
 | Test-server safety | Protection of existing database files |
 
-The supplied JavaScript test report records 35 passing Node.js tests and zero failures. The separate Deno test was not rerun in the verification environment. JavaScript frontend logic tests use DOM stubs; they do not verify full browser rendering or physical speaker output. See `TEST_RESULTS.txt` for the recorded test output. Manual browser testing is recommended before final submission.
+After formatting and commenting, all 35 Node.js tests passed again. An additional Chromium regression check of the actual frontend also passed using an isolated API adapter. The browser check was performed separately and its Python harness is not distributed with this JavaScript-only project. Native Deno startup and physical speaker output were not verified in the review environment. See `TEST_RESULTS.md` for the results and limitations.
 
 ## Known limitations and future improvements
 
@@ -165,4 +167,4 @@ The supplied JavaScript test report records 35 passing Node.js tests and zero fa
 
 ## Version
 
-V10 — Account Layout. Includes the existing reminder, alarm, countdown, calendar and account functionality, with a simplified account menu and profile controls in the top-right dashboard header.
+V10 — Formatted and Commented Source. Includes the existing reminder, alarm, countdown, calendar and account functionality, with a simplified account menu and profile controls in the top-right dashboard header.

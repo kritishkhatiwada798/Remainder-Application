@@ -1,98 +1,283 @@
-# V10 account layout and settings verification
+# V10 source formatting and verification
 
-Source: `Reminder_App_V9_Profile_Header.zip`. V10 is a frontend-only update: the avatar/name/gear sit above New Reminder on the right, the email is absent from the dashboard, Log out is inside Account Settings only, and the password form is collapsed until requested. Alarm preferences and account deletion also use compact expandable controls. Password fields clear and remask on cancel/close; switching between password change and deletion clears the other sensitive form. Logout failures are displayed within settings. The login email remains read-only inside settings.
+## Scope
 
-## V10 checks performed
+Reformatted and commented the 14 JavaScript files, HTML and CSS from V10 and the JavaScript-only testing package. No application logic was intentionally changed. The existing favicon and its HTML reference, README and .gitignore are included. The local database is deliberately excluded. Search remains section-specific.
 
-- 35/35 Node JavaScript/API tests passed using Node 22.16.0 and disposable SQLite databases, including a new private-section reset test.
-- 6/6 HTML/accessibility structure checks passed, including profile above the reminder button in DOM order, logout within the settings dialog only, no dashboard email element, default hidden sections, and valid disclosure controls.
-- Full Chromium 144.0.7559.96 browser regression suite passed using the existing isolated source/API harness (`OFFLINE_BROWSER_TEST=1`) on a new disposable database and separate port 3010. The harness runs the actual HTML, CSS and JavaScript with an isolated SQLite API bridge rather than native Deno/browser navigation.
-- Browser checks at 1280, 1024, 768, 390 and 320px verified the profile is above and right-aligned with New Reminder, the name/avatar control is visible, logout and email are absent from the dashboard, and there is no horizontal document overflow. Desktop and mobile header/settings screenshots were visually inspected.
-- Tested default collapsed password, alarm and delete sections; open/change/cancel/reopen password flow; masking and clearing discarded passwords; login with the new password; profile image and name updates; sound and volume changes; logout from settings; account isolation; account deletion; alarm, snooze, countdown, calendar, completed view, sorting, filtering and CRUD regressions. No uncaught JavaScript errors were detected by the suite.
-- JavaScript syntax, Python test compilation, bundled database integrity and final ZIP integrity checked. The production backend and bundled database are unchanged from V9.
+## Checks performed
 
-Native Deno startup and physical speaker output were not tested. Browser checks exercised actual Web Audio signal/node behavior, not physical speakers. Keep the existing working database when upgrading.
+- 35 Node.js tests passed; zero failures.
+- JavaScript syntax checked in all 14 JavaScript files.
+- The original and revised JavaScript files were compared after normalising formatting and removing comments; all matched.
+- Parsed CSS selectors, declaration values and order matched the original.
+- HTML element nesting, attributes and meaningful text matched the original after allowing for the favicon link and comments.
+- The existing Chromium regression suite passed using an isolated SQLite API adapter and an in-memory page loading bridge. Direct localhost navigation was blocked by the test environment. An initial run near midnight failed a test assumption that an alarm two minutes ahead was still due today. The full suite was rerun in UTC, with its midnight test adjusted accordingly; the Copenhagen daylight-saving case was covered by the JavaScript date tests.
+- Native Deno execution and physical speaker output were not tested. Browser audio-node generation and playback behaviour were exercised.
+- The separate browser harness was used only during verification; no Python or .mjs files are included in the delivered source.
 
-## Historical V9 verification
-
-# V9 profile-header update and verification
-
-Source: `Reminder_App_V8_Reviewed.zip`. V9 moves the account controls to the top-right header. Account settings, logout, authentication, reminders, alarm logic and the database schema are unchanged. Only the HTML and CSS are changed in the running application; documentation and tests are updated to match.
-
-## V9 checks performed
-
-- 34/34 Node JavaScript/API tests passed using Node 22.16.0 and disposable SQLite databases.
-- 5/5 static HTML/accessibility checks passed, including unique account button IDs and confirmation that profile and logout are now in the header, not the sidebar.
-- The full Chromium browser regression suite passed using the existing isolated source/API harness (`OFFLINE_BROWSER_TEST=1`) with Chromium 144.0.7559.96. Direct localhost browser navigation was blocked, so the harness loaded the actual HTML, CSS and JavaScript into the browser and called the isolated local SQLite API through its existing test bridge. It did not use the user's database.
-- Header position, visibility of the profile, logout and New Reminder controls, and no horizontal document overflow were checked at widths of 1280, 1024, 768, 390 and 320 pixels. The desktop and 390px mobile screenshots were visually inspected.
-- Account settings opened directly on mobile with the sidebar closed. Existing registration, login/logout, editing profile and settings, account isolation, password visibility, alarm, countdown, calendar, CRUD and completion flows passed their browser regressions. No uncaught JavaScript errors were detected by that suite.
-
-Native Deno startup and physical speaker output were not verified. The browser test checked actual Web Audio signal/node behavior, not physical speakers. V9 preserves V8's backend and bundled database unchanged.
-
-## Historical V8 review report
-
-The following section records the previous V8 review, including the limitations of that earlier environment. V9 browser checks above are new results.
-
-# V8 review and verification report
-
-Review date: 3 December 2026. Source: `Reminder_App_V7_Calendar.zip`.
-
-## Result and scope
-
-The V7 source was reviewed across authentication, ownership, SQLite persistence, reminder/alarm state, forms, account settings, calendar dates and test isolation. Confirmed defects were corrected in V8. The existing production runtime and dependencies were retained.
-
-**Available automated checks: 34 Node tests and 4 Python structural/accessibility tests pass.** JavaScript syntax and Python compilation checks pass. These are current V8 results, not carried-forward claims from earlier versions.
-
-**Full browser and native Deno execution remain unverified in this environment.** The installed `/usr/bin/chromium` wrapper points to a missing executable. A normal Playwright Chromium installation failed with HTTP 403. No alternative download route or browser restriction bypass was used. Deno was not installed. No claim is made of current browser layout, native dialog keyboard behavior, real Web Audio playback, physical speaker output, device-sleep delivery or error-free behavior on every device.
-
-## Reproduced defects and fixes
-
-| Finding | Impact before the fix | V8 correction / evidence |
-| --- | --- | --- |
-| Authentication checked before an awaited reminder request body | A paused create/edit/alarm request could finish after logout, password revocation or account deletion | Reauthenticate before mutation; delayed-stream tests return 401 without data changes |
-| Alarm conflict check ignored title/notes changes | An old popup could dismiss newly edited content with unchanged date/time | Additive revision migration; versioned edit/delete/alarm operations reject stale snapshots with 409 |
-| Late client response belonged to an older login | Old data or a delayed 401 could affect the new account UI | Generation and account guards on request results, settings writes and loading cleanup |
-| Refresh skipped active alarms | An alarm remained active after another tab completed or snoozed it | Fetch while an alarm is open; stop/close completed and snoozed records; update displayed fields with the action revision |
-| Cancel during profile image decoding left Save disabled | Reopening account settings could prevent saving | Restore Save state when closing and invalidate outstanding image work |
-| Unbounded JSON and reminder text | Unexpected or excessive input could be buffered or stored without defined limits | Bounded streaming reader, media type/object/UTF-8 checks, input/date limits |
-| Generic editor overlays and off-screen sidebar focus | Missing modal behavior, errors behind overlays and hidden navigation in the tab order | Native editor dialogs, local error messages, labels and mobile visibility rules |
-| Early-year calendar arithmetic and spring clock gap | Years below 100 could become years in the 1900s; a missing local time could shift silently | Calendar date cloning/four-digit keys and bounds; validate actual local date/time components |
-| Tests could connect to the user's real app | The first automated account could claim legacy unowned reminders | In-memory isolated Deno server; Node adapter refuses existing paths; browser preflight requires test-server header |
-
-## Executed checks
-
-| Check group | Count | What was exercised |
-| --- | ---: | --- |
-| Existing API regression tests | 3 | Legacy migrations, snooze/dismiss persistence and re-arm, input validation, authentication, user isolation, hashed passwords/tokens, profile settings, password rotation and account deletion |
-| Review API regressions | 6 | Delayed writes after session revocation/deletion, revision conflicts and ownership, persistence of revision migration, malformed/oversized JSON, UTF-8 and field/date boundaries, non-blocking oversize rejection |
-| Frontend state regressions | 18 | Canceled image reads, late success/error responses across accounts, stale 401, settings operations, active alarm completion/snooze/detail refresh, loading cleanup, change notifications |
-| Calendar/date logic | 5 | February 2028/2000/2100, years 0099/0096, year transitions and bounds, selected-day counts and ordering, snoozes crossing days/months, completed exclusion, empty dates, Copenhagen spring DST gap |
-| Isolated HTTP adapter safety | 2 | Refusal of existing database/empty file/symlink without byte changes; fresh server static/auth/404 responses and isolation header |
-| HTML/selected text contrast | 4 | Balanced markup, unique IDs, labels and ARIA references, every literal JavaScript ID reference, modal errors/input bounds, selected text colors at least 4.5:1 on normal backgrounds |
-
-The frontend tests execute the exact shipped functions in Node VM contexts with controlled state/DOM doubles. They verify logic and state transitions, not browser rendering or audio engine behavior. Contrast checks cover the explicitly edited colors, not a complete accessibility conformance audit.
-
-Environment: Node 24.22.3 on Linux; Python 3.12. Browser/runtime limitations are described above. All database mutation tests used disposable databases. The original bundled database was checked read-only and compared to the V7 ZIP.
-
-## Commands used
+## Run the included tests
 
 ```sh
-node --test tests/*-test.mjs
-python3 tests/ui-structure-test.py
+node tests/run-tests.js
 ```
 
-Every application/test `.js` and `.mjs` file was also checked with `node --check`. Python test scripts were compiled without execution errors. The final ZIP was tested for archive integrity and inspected to exclude caches, logs and disposable databases.
+The Deno test can be run separately:
 
-## Changes requiring attention when upgrading
+```sh
+deno test --allow-net=127.0.0.1 --allow-read tests/remainder-test.js
+```
 
-- Preserve and back up your own `reminders.db`; the ZIP contains the original empty database, not your working data.
-- Replace backend and frontend together. The new UI always submits the reminder revision. For compatibility, older API clients may omit revisions; those clients do not gain revision-based conflict protection.
-- The migration adds `revision INTEGER NOT NULL DEFAULT 1` without deleting rows.
-- New/edited titles, notes and categories have limits of 200, 10,000 and 80 characters. Existing stored content is preserved.
-- Test adapters now require a fresh, nonexistent database filename. The Deno test no longer uses a separately running application server.
+## Recorded Chromium checks
 
-## Remaining verification and useful next improvements
+```text
+PASS: registration, validation, login, logout, profile and auth gate
+PASS: no dashboard sound control; normal click silently enables real Web Audio
+PASS: separate profiles and reminder persistence after switching accounts
+PASS: calendar counts, selected date, empty state, month navigation, account isolation, keyboard, create/edit/delete and mobile layout
+PASS: priority grouping, ascending/descending priority, date sort, filters, search, stats, category navigation
+PASS: scheduled alarm, real looping sound, details, filter independence, simultaneous queue
+PASS: calendar reflects snooze and excludes completed reminders after reload
+PASS: dismissed reminders immediately leave dashboard and category views, remain completed after reload, search respects section
+PASS: snooze for five minutes, next queued alarm, reload persistence, re-ring, dismissal and completed view
+PASS: re-arming moves reminder back to active dashboard
+PASS: alarm-only audio fallback works without prior interaction
+PASS: edit/delete, mobile menu and viewport, no uncaught JavaScript errors
+PASS: live countdown, zero at due time, snooze, completed exclusion, midnight transition, edit/delete, mobile layout and no uncaught errors
+PASS: password visibility, independent toggles, keyboard activation, form/mode reset and submitting visible passwords
+PASS: profile name/image, saved sound and volume, real selected alarm signal, silent alarm, password change, delete confirmation, mobile settings and no uncaught errors
+```
 
-A real-browser rerun of `tests/browser-test.py`, native Deno startup/test execution, and a device audio check remain outstanding. Historical V7 browser verification does not establish that the revised V8 interface has passed those checks.
+## Recorded JavaScript test output
 
-Recommended product priorities are server-scheduled background notification delivery, password recovery with verified email, account-scoped backups/export, and then recurring reminders/configurable snooze. Calendar and alarm times still use the browser's local timezone. Multiple tabs may initially sound the same alarm even though their saved state now synchronizes. See the README for behavior and the relevant MDN/OWASP references.
+```text
+TAP version 13
+# (node:2879) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: legacy database upgrade, alarm persistence, validation and re-arming
+ok 1 - legacy database upgrade, alarm persistence, validation and re-arming
+  ---
+  duration_ms: 373.156204
+  type: 'test'
+  ...
+# (node:2880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: account security, isolation, password hashing, persistence, logout and expiry
+ok 2 - account security, isolation, password hashing, persistence, logout and expiry
+  ---
+  duration_ms: 627.498122
+  type: 'test'
+  ...
+# Subtest: calendar renders Gregorian leap years, non-leap centuries and four-digit years below 100
+ok 3 - calendar renders Gregorian leap years, non-leap centuries and four-digit years below 100
+  ---
+  duration_ms: 100.03178
+  type: 'test'
+  ...
+# Subtest: calendar navigation crosses years and stops at supported date bounds
+ok 4 - calendar navigation crosses years and stops at supported date bounds
+  ---
+  duration_ms: 87.533857
+  type: 'test'
+  ...
+# Subtest: selected day counts pending reminders on effective snooze dates and sorts its agenda
+ok 5 - selected day counts pending reminders on effective snooze dates and sorts its agenda
+  ---
+  duration_ms: 19.644043
+  type: 'test'
+  ...
+# Subtest: a day without pending reminders has no badge and a useful empty state
+ok 6 - a day without pending reminders has no badge and a useful empty state
+  ---
+  duration_ms: 3.959412
+  type: 'test'
+  ...
+# Subtest: local-time validation rejects Copenhagen's spring DST gap and malformed dates
+ok 7 - local-time validation rejects Copenhagen's spring DST gap and malformed dates
+  ---
+  duration_ms: 1.623077
+  type: 'test'
+  ...
+# Subtest: canceling a pending avatar read restores Save changes for the next settings visit
+ok 8 - canceling a pending avatar read restores Save changes for the next settings visit
+  ---
+  duration_ms: 3.478917
+  type: 'test'
+  ...
+# Subtest: a forced settings close keeps Save disabled while a server write is pending
+ok 9 - a forced settings close keeps Save disabled while a server write is pending
+  ---
+  duration_ms: 1.089362
+  type: 'test'
+  ...
+# Subtest: closing account settings resets all private sections and password fields
+ok 10 - closing account settings resets all private sections and password fields
+  ---
+  duration_ms: 1.935354
+  type: 'test'
+  ...
+# Subtest: a late 200 reminder response cannot affect a newly signed-in account
+ok 11 - a late 200 reminder response cannot affect a newly signed-in account
+  ---
+  duration_ms: 42.14408
+  type: 'test'
+  ...
+# Subtest: a late 401 reminder response cannot affect a newly signed-in account
+ok 12 - a late 401 reminder response cannot affect a newly signed-in account
+  ---
+  duration_ms: 1.737603
+  type: 'test'
+  ...
+# Subtest: an expired current session still prompts for login
+ok 13 - an expired current session still prompts for login
+  ---
+  duration_ms: 4.63639
+  type: 'test'
+  ...
+# Subtest: late settingsForm success leaves the new account's settings untouched
+ok 14 - late settingsForm success leaves the new account's settings untouched
+  ---
+  duration_ms: 3.543861
+  type: 'test'
+  ...
+# Subtest: late settingsForm error leaves the new account's settings untouched
+ok 15 - late settingsForm error leaves the new account's settings untouched
+  ---
+  duration_ms: 1.917999
+  type: 'test'
+  ...
+# Subtest: late passwordForm success leaves the new account's settings untouched
+ok 16 - late passwordForm success leaves the new account's settings untouched
+  ---
+  duration_ms: 1.785707
+  type: 'test'
+  ...
+# Subtest: late passwordForm error leaves the new account's settings untouched
+ok 17 - late passwordForm error leaves the new account's settings untouched
+  ---
+  duration_ms: 1.413809
+  type: 'test'
+  ...
+# Subtest: late deleteAccountForm success leaves the new account's settings untouched
+ok 18 - late deleteAccountForm success leaves the new account's settings untouched
+  ---
+  duration_ms: 1.781482
+  type: 'test'
+  ...
+# Subtest: late deleteAccountForm error leaves the new account's settings untouched
+ok 19 - late deleteAccountForm error leaves the new account's settings untouched
+  ---
+  duration_ms: 1.045001
+  type: 'test'
+  ...
+# Subtest: refreshing an active alarm completed elsewhere closes the dialog and stops sound
+ok 20 - refreshing an active alarm completed elsewhere closes the dialog and stops sound
+  ---
+  duration_ms: 8.156831
+  type: 'test'
+  ...
+# Subtest: refreshing an active alarm snoozed elsewhere closes the dialog and stops sound
+ok 21 - refreshing an active alarm snoozed elsewhere closes the dialog and stops sound
+  ---
+  duration_ms: 2.835666
+  type: 'test'
+  ...
+# Subtest: refreshing edited active alarm details shows the same revision that its action will use
+ok 22 - refreshing edited active alarm details shows the same revision that its action will use
+  ---
+  duration_ms: 1.915122
+  type: 'test'
+  ...
+# Subtest: a previous account's late reminder load cannot unlock a newer account's loading state
+ok 23 - a previous account's late reminder load cannot unlock a newer account's loading state
+  ---
+  duration_ms: 1.764224
+  type: 'test'
+  ...
+# Subtest: a successful write notifies other tabs only after the current response body is accepted
+ok 24 - a successful write notifies other tabs only after the current response body is accepted
+  ---
+  duration_ms: 1.906018
+  type: 'test'
+  ...
+# Subtest: a read response does not broadcast a write notice
+ok 25 - a read response does not broadcast a write notice
+  ---
+  duration_ms: 1.143784
+  type: 'test'
+  ...
+# Subtest: an account change while parsing a write response suppresses the old tab notification
+ok 26 - an account change while parsing a write response suppresses the old tab notification
+  ---
+  duration_ms: 1.707457
+  type: 'test'
+  ...
+# (node:2923) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: revoked sessions cannot finish create, edit or alarm requests after logout
+ok 27 - revoked sessions cannot finish create, edit or alarm requests after logout
+  ---
+  duration_ms: 617.372808
+  type: 'test'
+  ...
+# Subtest: account deletion and password revocation cancel pending reminder writes
+ok 28 - account deletion and password revocation cancel pending reminder writes
+  ---
+  duration_ms: 868.270488
+  type: 'test'
+  ...
+# Subtest: revisions reject stale alarm actions, edits and deletes without changing another user data
+ok 29 - revisions reject stale alarm actions, edits and deletes without changing another user data
+  ---
+  duration_ms: 295.990131
+  type: 'test'
+  ...
+# Subtest: revision migration preserves legacy reminder content and survives reopening
+ok 30 - revision migration preserves legacy reminder content and survives reopening
+  ---
+  duration_ms: 182.517198
+  type: 'test'
+  ...
+# Subtest: JSON body and field limits reject malformed input while accepting valid boundaries
+ok 31 - JSON body and field limits reject malformed input while accepting valid boundaries
+  ---
+  duration_ms: 130.508049
+  type: 'test'
+  ...
+# Subtest: oversized streams are rejected without waiting for sender cancellation
+ok 32 - oversized streams are rejected without waiting for sender cancellation
+  ---
+  duration_ms: 2.22077
+  type: 'test'
+  ...
+# (node:2934) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: V4 migration, private preferences, password rotation and account deletion
+ok 33 - V4 migration, private preferences, password rotation and account deletion
+  ---
+  duration_ms: 1972.67712
+  type: 'test'
+  ...
+# (node:2945) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: browser test adapter refuses existing databases, empty files and symlinks without changing bytes
+ok 34 - browser test adapter refuses existing databases, empty files and symlinks without changing bytes
+  ---
+  duration_ms: 303.646967
+  type: 'test'
+  ...
+# Subtest: new disposable test servers identify themselves before any registration
+ok 35 - new disposable test servers identify themselves before any registration
+  ---
+  duration_ms: 515.788926
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2710.054916
+```

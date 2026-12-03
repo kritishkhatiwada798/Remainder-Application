@@ -1,18 +1,20 @@
+// Test calendar calculations using the actual frontend code and small fake HTML elements.
 // Calendar/date regression tests against the actual frontend functions.
 // The small DOM stub records rendered content; it is not a browser or layout test.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test, { after } from "node:test";
 import vm from "node:vm";
-
 const previousTimezone = process.env.TZ;
 process.env.TZ = "Europe/Copenhagen";
 after(() => {
-    if (previousTimezone === undefined) delete process.env.TZ;
-    else process.env.TZ = previousTimezone;
+    if (previousTimezone === undefined)
+        delete process.env.TZ;
+    else
+        process.env.TZ = previousTimezone;
 });
-
 const source = readFileSync(new URL("../public/script.js", import.meta.url), "utf8");
+// Read a section of the real frontend source for testing.
 function exactSection(start, end) {
     const from = source.indexOf(start);
     const to = source.indexOf(end, from + start.length);
@@ -25,7 +27,7 @@ const functions = [
     exactSection("function displayReminder(", 'for (const id of ["priorityFilter"'),
     exactSection("function validLocalReminderTime(", 'reminderForm.addEventListener("submit"'),
 ].join("\n");
-
+// Provide the HTML element methods needed by the calendar tests.
 class Element {
     constructor(tag, document) {
         this.tagName = tag;
@@ -41,7 +43,10 @@ class Element {
             toggle: (name, force) => {
                 const classes = new Set(this.className.split(/\s+/).filter(Boolean));
                 const include = force ?? !classes.has(name);
-                if (include) classes.add(name); else classes.delete(name);
+                if (include)
+                    classes.add(name);
+                else
+                    classes.delete(name);
                 this.className = [...classes].join(" ");
                 return include;
             },
@@ -57,18 +62,20 @@ class Element {
     focus() { this.document.activeElement = this; }
     querySelector(selector) {
         const key = selector.match(/^\[data-date="([^"]+)"\]$/)?.[1];
-        if (key === undefined) throw new Error(`Unsupported stub selector: ${selector}`);
+        if (key === undefined)
+            throw new Error(`Unsupported stub selector: ${selector}`);
         return this.children.find(child => child.dataset.date === key) ?? null;
     }
 }
-
+// Create a small test environment for the calendar.
 function calendar() {
     const elements = new Map();
     const document = {
         activeElement: null,
         createElement(tag) { return new Element(tag, document); },
         getElementById(id) {
-            if (!elements.has(id)) elements.set(id, new Element("div", document));
+            if (!elements.has(id))
+                elements.set(id, new Element("div", document));
             return elements.get(id);
         },
     };
@@ -92,7 +99,6 @@ function calendar() {
         agendaIds() { return document.getElementById("calendarReminders").children.map(child => Number(child.dataset.id)); },
     };
 }
-
 test("calendar renders Gregorian leap years, non-leap centuries and four-digit years below 100", () => {
     const app = calendar();
     for (const [month, length] of [["2028-02", 29], ["2100-02", 28], ["2000-02", 29], ["0099-02", 28], ["0096-02", 29]]) {
@@ -104,7 +110,6 @@ test("calendar renders Gregorian leap years, non-leap centuries and four-digit y
         assert.equal(app.day(`${month}-01`).getAttribute("aria-pressed"), "true");
     }
 });
-
 test("calendar navigation crosses years and stops at supported date bounds", () => {
     const app = calendar();
     app.show("2027-12", "2027-12-20");
@@ -118,7 +123,6 @@ test("calendar navigation crosses years and stops at supported date bounds", () 
     assert.equal(app.run("calendarMonth"), "0100-01");
     app.run("moveCalendarMonth(-1)");
     assert.equal(app.run("calendarMonth"), "0099-12");
-
     app.show("0001-01");
     assert.equal(app.element("calendarPrev").disabled, true);
     app.run("moveCalendarMonth(-1)");
@@ -126,7 +130,6 @@ test("calendar navigation crosses years and stops at supported date bounds", () 
     app.run("moveCalendarMonth(1)");
     assert.equal(app.run("calendarMonth"), "0001-02");
     assert.equal(app.element("calendarPrev").disabled, false);
-
     app.show("9999-12");
     assert.equal(app.element("calendarNext").disabled, true);
     app.run("moveCalendarMonth(1)");
@@ -135,7 +138,6 @@ test("calendar navigation crosses years and stops at supported date bounds", () 
     assert.equal(app.run("calendarMonth"), "9999-11");
     assert.equal(app.element("calendarNext").disabled, false);
 });
-
 test("selected day counts pending reminders on effective snooze dates and sorts its agenda", () => {
     const app = calendar();
     const reminder = (id, patch = {}) => ({
@@ -162,13 +164,11 @@ test("selected day counts pending reminders on effective snooze dates and sorts 
     assert.deepEqual(app.agendaIds(), [1, 2, 7, 3]);
     assert.ok(!app.agendaIds().includes(4), "Completed reminders belong only to Completed");
     assert.match(app.element("calendarReminders").textContent, /Snoozed until/);
-
     app.show("2028-03", "2028-03-01", rows);
     assert.equal(app.day("2028-03-01").dataset.count, "1");
     assert.deepEqual(app.agendaIds(), [6]);
     assert.equal(app.element("calendarDateCount").textContent, "1 pending reminder");
 });
-
 test("a day without pending reminders has no badge and a useful empty state", () => {
     const app = calendar();
     app.show("2028-02", "2028-02-02", [{ id: 1, title: "Already completed", date: "2028-02-02", time: "09:00", completed: 1 }]);
@@ -179,7 +179,6 @@ test("a day without pending reminders has no badge and a useful empty state", ()
     assert.equal(app.element("calendarDateCount").textContent, "0 pending reminders");
     assert.match(app.element("calendarReminders").textContent, /No reminders for this day/);
 });
-
 test("local-time validation rejects Copenhagen's spring DST gap and malformed dates", () => {
     const app = calendar();
     assert.equal(new Date("2027-03-28T01:30:00").getTimezoneOffset(), -60, "Test requires Copenhagen timezone data");
