@@ -1,6 +1,6 @@
 # Remainder Application
 
-Remainder is a web-based reminder management application that helps users organise everyday tasks, schedule alarms and keep track of completed reminders. The application provides a personalised dashboard, an interactive calendar and persistent storage using SQLite.
+Remainder App is a web-based reminder management application that helps users organise everyday tasks, schedule alarms and keep track of completed reminders. The application provides a personalised dashboard, an interactive calendar and persistent storage using SQLite.
 
 ## Features
 
@@ -110,7 +110,7 @@ Remainder app/
 |-- deno.lock
 |-- README.md
 `-- TEST_RESULTS.md
-```
+``` 
 
 `server.js` serves the frontend and routes API requests. `reminder-api.js` handles reminder operations and database integration. `auth.js` handles authentication, sessions and account settings. The frontend communicates with these modules through HTTP API requests.
 
