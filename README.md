@@ -37,7 +37,7 @@ Remainder is a web-based reminder management application that helps users organi
 ### Run the application
 
 1. Download or clone the application source code and extract it if necessary.
-2. Open the `Remainder app` folder in VS Code or a terminal. This folder contains `deno.json` and `server.js`.
+2. Open the extracted folder containing `deno.json` and `server.js` in VS Code or a terminal.
 3. Run:
 
    ```bash
@@ -90,6 +90,7 @@ Remainder app/
 |   |-- script.js
 |   `-- favicon.ico
 |-- tests/
+|   |-- portfolio-validation-test.js
 |   |-- remainder-test.js
 |   |-- alarm-api-test.js
 |   |-- auth-api-test.js
@@ -167,4 +168,14 @@ After formatting and commenting, all 35 Node.js tests passed again. An additiona
 
 ## Version
 
-V10 — Formatted and Commented Source. Includes the existing reminder, alarm, countdown, calendar and account functionality, with a simplified account menu and profile controls in the top-right dashboard header.
+Formatted and Commented Source. Includes the existing reminder, alarm, countdown, calendar and account functionality, with a simplified account menu and profile controls in the top-right dashboard header.
+
+## Portfolio 2 verification (4 December 2026)
+
+Kritish Khatiwada ran the 70 portfolio tests in Windows PowerShell, Pratik and Aayush were also present during the testing. All 70 passed, with 0 failures and 0 skipped. The captured output is in [evidence/portfolio-test-results.txt](evidence/portfolio-test-results.txt). It includes the command, each field result and the final totals. Console symbols have been restored for readability.
+
+From this extracted folder, run `node tests/run-tests.js` to run the project and portfolio tests together. On Node.js 24.22.3, this run passed 105 tests.
+
+Run `node --test tests/portfolio-validation-test.js` to run the 69 reminder-field cases and the on-disk database test on their own. The field tests print the expected and observed data for the portfolio log. Each run uses test accounts and temporary or in-memory databases. These verification tests were added with assistance from ChatGPT (Codex) after implementation.
+
+The normal application entry point is `deno task start`. The existing TEST_RESULTS.md records the earlier V10 verification. The results above are from the Node.js run for Portfolio 2.

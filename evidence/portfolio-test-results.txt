@@ -1,0 +1,160 @@
+PS C:\Users\Kritish\Downloads\Kritish_Khatiwada_Portfolio_2_Prototype> node --test tests/portfolio-validation-test.js | Tee-Object -FilePath portfolio-test-results.txt
+▶ Reminder field: title
+  ✔ title 1 – Below minimum (5.5682ms)
+  ℹ PORTFOLIO {"field":"title","index":1,"type":"Below minimum","input":"Empty string","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ title 2 – Minimum (2.2141ms)
+  ℹ PORTFOLIO {"field":"title","index":2,"type":"Minimum","input":"1 × A","status":201,"difference":1,"expected":"1 × A","saved":"1 × A"}
+  ✔ title 3 – Minimum + 1 (1.4141ms)
+  ℹ PORTFOLIO {"field":"title","index":3,"type":"Minimum + 1","input":"2 × A","status":201,"difference":1,"expected":"2 × A","saved":"2 × A"}
+  ✔ title 4 – Mid-range (0.9468ms)
+  ℹ PORTFOLIO {"field":"title","index":4,"type":"Mid-range","input":"100 × A","status":201,"difference":1,"expected":"100 × A","saved":"100 × A"}
+  ✔ title 5 – Maximum − 1 (0.6765ms)
+  ℹ PORTFOLIO {"field":"title","index":5,"type":"Maximum − 1","input":"199 × A","status":201,"difference":1,"expected":"199 × A","saved":"199 × A"}
+  ✔ title 6 – Maximum (0.8091ms)
+  ℹ PORTFOLIO {"field":"title","index":6,"type":"Maximum","input":"200 × A","status":201,"difference":1,"expected":"200 × A","saved":"200 × A"}
+  ✔ title 7 – Maximum + 1 (2.4499ms)
+  ℹ PORTFOLIO {"field":"title","index":7,"type":"Maximum + 1","input":"201 × A","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ title 8 – Extreme high (0.6344ms)
+  ℹ PORTFOLIO {"field":"title","index":8,"type":"Extreme high","input":"400 × A","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ title 9 – Missing (0.6788ms)
+  ℹ PORTFOLIO {"field":"title","index":9,"type":"Missing","input":"Field omitted","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ title 10 – Blank (0.697ms)
+  ℹ PORTFOLIO {"field":"title","index":10,"type":"Blank","input":"3 spaces","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ title 11 – Wrong type (0.5432ms)
+  ℹ PORTFOLIO {"field":"title","index":11,"type":"Wrong type","input":"123 (number)","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ title 12 – Trim spaces (0.6435ms)
+  ℹ PORTFOLIO {"field":"title","index":12,"type":"Trim spaces","input":"“  Read notes  ”","status":201,"difference":1,"expected":"“Read notes”","saved":"“Read notes”"}
+✔ Reminder field: title (100.6691ms)
+▶ Reminder field: notes
+  ✔ notes 1 – Minimum (0.8878ms)
+  ℹ PORTFOLIO {"field":"notes","index":1,"type":"Minimum","input":"Empty string","status":201,"difference":1,"expected":"Empty string","saved":"Empty string"}
+  ✔ notes 2 – Minimum + 1 (0.6891ms)
+  ℹ PORTFOLIO {"field":"notes","index":2,"type":"Minimum + 1","input":"1 × N","status":201,"difference":1,"expected":"1 × N","saved":"1 × N"}
+  ✔ notes 3 – Mid-range (0.6637ms)
+  ℹ PORTFOLIO {"field":"notes","index":3,"type":"Mid-range","input":"5000 × N","status":201,"difference":1,"expected":"5000 × N","saved":"5000 × N"}
+  ✔ notes 4 – Maximum − 1 (0.7441ms)
+  ℹ PORTFOLIO {"field":"notes","index":4,"type":"Maximum − 1","input":"9999 × N","status":201,"difference":1,"expected":"9999 × N","saved":"9999 × N"}
+  ✔ notes 5 – Maximum (0.9101ms)
+  ℹ PORTFOLIO {"field":"notes","index":5,"type":"Maximum","input":"10000 × N","status":201,"difference":1,"expected":"10000 × N","saved":"10000 × N"}
+  ✔ notes 6 – Maximum + 1 (0.8486ms)
+  ℹ PORTFOLIO {"field":"notes","index":6,"type":"Maximum + 1","input":"10001 × N","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ notes 7 – Extreme high (1.0166ms)
+  ℹ PORTFOLIO {"field":"notes","index":7,"type":"Extreme high","input":"20000 × N","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ notes 8 – Missing (0.8522ms)
+  ℹ PORTFOLIO {"field":"notes","index":8,"type":"Missing","input":"Field omitted","status":201,"difference":1,"expected":"Empty string","saved":"Empty string"}
+  ✔ notes 9 – Null (0.8239ms)
+  ℹ PORTFOLIO {"field":"notes","index":9,"type":"Null","input":"null","status":201,"difference":1,"expected":"Empty string","saved":"Empty string"}
+  ✔ notes 10 – Wrong type (0.7755ms)
+  ℹ PORTFOLIO {"field":"notes","index":10,"type":"Wrong type","input":"123 (number)","status":400,"difference":0,"expected":"Reject","saved":false}
+✔ Reminder field: notes (74.4941ms)
+▶ Reminder field: date
+  ✔ date 1 – Below minimum (0.7574ms)
+  ℹ PORTFOLIO {"field":"date","index":1,"type":"Below minimum","input":"“0000-12-31”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ date 2 – Minimum (2.1157ms)
+  ℹ PORTFOLIO {"field":"date","index":2,"type":"Minimum","input":"“0001-01-01”","status":201,"difference":1,"expected":"“0001-01-01”","saved":"“0001-01-01”"}
+  ✔ date 3 – Minimum + 1 day (0.5424ms)
+  ℹ PORTFOLIO {"field":"date","index":3,"type":"Minimum + 1 day","input":"“0001-01-02”","status":201,"difference":1,"expected":"“0001-01-02”","saved":"“0001-01-02”"}
+  ✔ date 4 – Typical day (0.4996ms)
+  ℹ PORTFOLIO {"field":"date","index":4,"type":"Typical day","input":"“2030-06-05”","status":201,"difference":1,"expected":"“2030-06-05”","saved":"“2030-06-05”"}
+  ✔ date 5 – Maximum − 1 day (0.5253ms)
+  ℹ PORTFOLIO {"field":"date","index":5,"type":"Maximum − 1 day","input":"“9999-12-30”","status":201,"difference":1,"expected":"“9999-12-30”","saved":"“9999-12-30”"}
+  ✔ date 6 – Maximum (0.7346ms)
+  ℹ PORTFOLIO {"field":"date","index":6,"type":"Maximum","input":"“9999-12-31”","status":201,"difference":1,"expected":"“9999-12-31”","saved":"“9999-12-31”"}
+  ✔ date 7 – Above maximum (0.4406ms)
+  ℹ PORTFOLIO {"field":"date","index":7,"type":"Above maximum","input":"“10000-01-01”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ date 8 – Leap century (0.7621ms)
+  ℹ PORTFOLIO {"field":"date","index":8,"type":"Leap century","input":"“2000-02-29”","status":201,"difference":1,"expected":"“2000-02-29”","saved":"“2000-02-29”"}
+  ✔ date 9 – Common century (0.6586ms)
+  ℹ PORTFOLIO {"field":"date","index":9,"type":"Common century","input":"“2100-02-29”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ date 10 – Short month (0.4166ms)
+  ℹ PORTFOLIO {"field":"date","index":10,"type":"Short month","input":"“2030-04-31”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ date 11 – Wrong format (0.4426ms)
+  ℹ PORTFOLIO {"field":"date","index":11,"type":"Wrong format","input":"“05/06/2030”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ date 12 – Missing (0.4455ms)
+  ℹ PORTFOLIO {"field":"date","index":12,"type":"Missing","input":"Field omitted","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ date 13 – Wrong type (0.4145ms)
+  ℹ PORTFOLIO {"field":"date","index":13,"type":"Wrong type","input":"20300605 (number)","status":400,"difference":0,"expected":"Reject","saved":false}
+✔ Reminder field: date (81.6443ms)
+▶ Reminder field: time
+  ✔ time 1 – Below minimum hour (0.6984ms)
+  ℹ PORTFOLIO {"field":"time","index":1,"type":"Below minimum hour","input":"“-01:00”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ time 2 – Minimum (1.0917ms)
+  ℹ PORTFOLIO {"field":"time","index":2,"type":"Minimum","input":"“00:00”","status":201,"difference":1,"expected":"“00:00”","saved":"“00:00”"}
+  ✔ time 3 – Minimum + 1 min (2.1027ms)
+  ℹ PORTFOLIO {"field":"time","index":3,"type":"Minimum + 1 min","input":"“00:01”","status":201,"difference":1,"expected":"“00:01”","saved":"“00:01”"}
+  ✔ time 4 – Midday (1.1215ms)
+  ℹ PORTFOLIO {"field":"time","index":4,"type":"Midday","input":"“12:00”","status":201,"difference":1,"expected":"“12:00”","saved":"“12:00”"}
+  ✔ time 5 – Maximum − 1 min (0.5256ms)
+  ℹ PORTFOLIO {"field":"time","index":5,"type":"Maximum − 1 min","input":"“23:58”","status":201,"difference":1,"expected":"“23:58”","saved":"“23:58”"}
+  ✔ time 6 – Maximum (0.7362ms)
+  ℹ PORTFOLIO {"field":"time","index":6,"type":"Maximum","input":"“23:59”","status":201,"difference":1,"expected":"“23:59”","saved":"“23:59”"}
+  ✔ time 7 – Above maximum (0.5017ms)
+  ℹ PORTFOLIO {"field":"time","index":7,"type":"Above maximum","input":"“24:00”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ time 8 – Minute overflow (0.5325ms)
+  ℹ PORTFOLIO {"field":"time","index":8,"type":"Minute overflow","input":"“12:60”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ time 9 – Wrong format (0.5179ms)
+  ℹ PORTFOLIO {"field":"time","index":9,"type":"Wrong format","input":"“9:05”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ time 10 – Missing (0.9257ms)
+  ℹ PORTFOLIO {"field":"time","index":10,"type":"Missing","input":"Field omitted","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ time 11 – Wrong type (0.6937ms)
+  ℹ PORTFOLIO {"field":"time","index":11,"type":"Wrong type","input":"930 (number)","status":400,"difference":0,"expected":"Reject","saved":false}
+✔ Reminder field: time (70.682ms)
+▶ Reminder field: priority
+  ✔ priority 1 – Allowed (0.8366ms)
+  ℹ PORTFOLIO {"field":"priority","index":1,"type":"Allowed","input":"“Low”","status":201,"difference":1,"expected":"“Low”","saved":"“Low”"}
+  ✔ priority 2 – Allowed (0.7581ms)
+  ℹ PORTFOLIO {"field":"priority","index":2,"type":"Allowed","input":"“Medium”","status":201,"difference":1,"expected":"“Medium”","saved":"“Medium”"}
+  ✔ priority 3 – Allowed (0.6519ms)
+  ℹ PORTFOLIO {"field":"priority","index":3,"type":"Allowed","input":"“High”","status":201,"difference":1,"expected":"“High”","saved":"“High”"}
+  ✔ priority 4 – Missing (1.2954ms)
+  ℹ PORTFOLIO {"field":"priority","index":4,"type":"Missing","input":"Field omitted","status":201,"difference":1,"expected":"“Medium”","saved":"“Medium”"}
+  ✔ priority 5 – Null (0.6294ms)
+  ℹ PORTFOLIO {"field":"priority","index":5,"type":"Null","input":"null","status":201,"difference":1,"expected":"“Medium”","saved":"“Medium”"}
+  ✔ priority 6 – Empty (0.4827ms)
+  ℹ PORTFOLIO {"field":"priority","index":6,"type":"Empty","input":"Empty string","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ priority 7 – Unknown choice (0.5666ms)
+  ℹ PORTFOLIO {"field":"priority","index":7,"type":"Unknown choice","input":"“Urgent”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ priority 8 – Wrong case (0.5296ms)
+  ℹ PORTFOLIO {"field":"priority","index":8,"type":"Wrong case","input":"“high”","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ priority 9 – Wrong type (1.6461ms)
+  ℹ PORTFOLIO {"field":"priority","index":9,"type":"Wrong type","input":"2 (number)","status":400,"difference":0,"expected":"Reject","saved":false}
+✔ Reminder field: priority (75.5099ms)
+▶ Reminder field: category
+  ✔ category 1 – Below minimum (1.9979ms)
+  ℹ PORTFOLIO {"field":"category","index":1,"type":"Below minimum","input":"Empty string","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ category 2 – Minimum (1.7834ms)
+  ℹ PORTFOLIO {"field":"category","index":2,"type":"Minimum","input":"1 × C","status":201,"difference":1,"expected":"1 × C","saved":"1 × C"}
+  ✔ category 3 – Minimum + 1 (1.2364ms)
+  ℹ PORTFOLIO {"field":"category","index":3,"type":"Minimum + 1","input":"2 × C","status":201,"difference":1,"expected":"2 × C","saved":"2 × C"}
+  ✔ category 4 – Mid-range (0.5224ms)
+  ℹ PORTFOLIO {"field":"category","index":4,"type":"Mid-range","input":"40 × C","status":201,"difference":1,"expected":"40 × C","saved":"40 × C"}
+  ✔ category 5 – Maximum − 1 (0.6014ms)
+  ℹ PORTFOLIO {"field":"category","index":5,"type":"Maximum − 1","input":"79 × C","status":201,"difference":1,"expected":"79 × C","saved":"79 × C"}
+  ✔ category 6 – Maximum (1.0621ms)
+  ℹ PORTFOLIO {"field":"category","index":6,"type":"Maximum","input":"80 × C","status":201,"difference":1,"expected":"80 × C","saved":"80 × C"}
+  ✔ category 7 – Maximum + 1 (0.8041ms)
+  ℹ PORTFOLIO {"field":"category","index":7,"type":"Maximum + 1","input":"81 × C","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ category 8 – Extreme high (0.737ms)
+  ℹ PORTFOLIO {"field":"category","index":8,"type":"Extreme high","input":"160 × C","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ category 9 – Blank (1.0391ms)
+  ℹ PORTFOLIO {"field":"category","index":9,"type":"Blank","input":"3 spaces","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ category 10 – Missing (0.556ms)
+  ℹ PORTFOLIO {"field":"category","index":10,"type":"Missing","input":"Field omitted","status":201,"difference":1,"expected":"“Personal”","saved":"“Personal”"}
+  ✔ category 11 – Null (1.0501ms)
+  ℹ PORTFOLIO {"field":"category","index":11,"type":"Null","input":"null","status":201,"difference":1,"expected":"“Personal”","saved":"“Personal”"}
+  ✔ category 12 – Wrong type (1.1476ms)
+  ℹ PORTFOLIO {"field":"category","index":12,"type":"Wrong type","input":"42 (number)","status":400,"difference":0,"expected":"Reject","saved":false}
+  ✔ category 13 – Custom category (1.1298ms)
+  ℹ PORTFOLIO {"field":"category","index":13,"type":"Custom category","input":"“Reading”","status":201,"difference":1,"expected":"“Reading”","saved":"“Reading”"}
+  ✔ category 14 – Trim spaces (1.1072ms)
+  ℹ PORTFOLIO {"field":"category","index":14,"type":"Trim spaces","input":"“  Study  ”","status":201,"difference":1,"expected":"“Study”","saved":"“Study”"}
+✔ Reminder field: category (82.3787ms)
+✔ A new account starts empty and sees its reminders in date and time order after the database reopens (93.6787ms)
+ℹ tests 70
+ℹ suites 6
+ℹ pass 70
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 698.0665

@@ -495,10 +495,8 @@ $("newReminderBtn").addEventListener("click", () => {
 });
 for (const id of ["closeReminderModal", "cancelReminder"])
     $(id).addEventListener("click", () => closeReminderEditor());
-reminderModal.addEventListener("cancel", event => {
-    if (mutationBusy)
-        event.preventDefault();
-});
+reminderModal.addEventListener("cancel", event => { if (mutationBusy)
+    event.preventDefault(); });
 reminderForm.addEventListener("input", () => { $("reminderError").textContent = ""; });
 // Send card button clicks to the edit or delete function.
 function handleReminderAction(event) {
@@ -545,12 +543,10 @@ reminderForm.addEventListener("submit", async (event) => {
         return;
     const generation = authGeneration;
     const id = $("reminderId").value;
-    const r = {
-        title: $("reminderTitle").value.trim(), notes: $("reminderNotes").value,
+    const r = { title: $("reminderTitle").value.trim(), notes: $("reminderNotes").value,
         date: $("reminderDate").value, time: $("reminderTime").value,
         priority: $("reminderPriority").value, category: $("reminderCategory").value,
-        ...(id ? { revision: Number($("reminderRevision").value) } : {})
-    };
+        ...(id ? { revision: Number($("reminderRevision").value) } : {}) };
     if (!r.title) {
         $("reminderError").textContent = "Enter a reminder title.";
         return;
@@ -666,15 +662,13 @@ function makeSound(tone = currentUser?.alarm_sound || "classic", volume = curren
     return source;
 }
 // Stop and disconnect an audio source safely.
-function stopSource(source) {
-    if (source) {
-        try {
-            source.stop();
-        }
-        catch { /* Already stopped. */ }
-        source.disconnect();
+function stopSource(source) { if (source) {
+    try {
+        source.stop();
     }
-}
+    catch { /* Already stopped. */ }
+    source.disconnect();
+} }
 // Start the repeating sound for the active alarm.
 function startAlarmSound() {
     if (!soundReady() || alarmSource || !activeAlarm || currentUser?.alarm_volume === 0)
@@ -691,10 +685,8 @@ async function enableSound() {
             if (!Audio)
                 throw new Error("Web Audio unsupported");
             audioContext = new Audio();
-            audioContext.onstatechange = () => {
-                updateSoundStatus(); if (soundReady())
-                    startAlarmSound();
-            };
+            audioContext.onstatechange = () => { updateSoundStatus(); if (soundReady())
+                startAlarmSound(); };
         }
         if (!soundReady())
             await audioContext.resume();
@@ -925,10 +917,8 @@ function renderAvatar(element, name, avatar) {
     if (avatar) {
         const img = document.createElement("img");
         img.alt = "";
-        img.addEventListener("error", () => {
-            if (element.contains(img))
-                element.textContent = name.trim().charAt(0).toUpperCase();
-        });
+        img.addEventListener("error", () => { if (element.contains(img))
+            element.textContent = name.trim().charAt(0).toUpperCase(); });
         img.src = avatar;
         element.append(img);
     }
@@ -1222,14 +1212,10 @@ $("deleteAccountForm").addEventListener("submit", async (e) => {
     }
 });
 for (const [id, mode] of [["loginTab", "login"], ["registerTab", "register"]])
-    $(id).addEventListener("click", () => {
-        if (!authBusy)
-            setAuthMode(mode);
-    });
-$("authSwitch").addEventListener("click", () => {
-    if (!authBusy)
-        setAuthMode(authMode === "login" ? "register" : "login");
-});
+    $(id).addEventListener("click", () => { if (!authBusy)
+        setAuthMode(mode); });
+$("authSwitch").addEventListener("click", () => { if (!authBusy)
+    setAuthMode(authMode === "login" ? "register" : "login"); });
 $("authForm").addEventListener("input", () => { $("authError").textContent = ""; });
 // Send login or registration details and open the dashboard on success.
 $("authForm").addEventListener("submit", async (event) => {
@@ -1367,14 +1353,10 @@ refreshDashboard();
 updateSoundStatus();
 void initialize();
 setInterval(checkAlarms, 1000);
-setInterval(() => {
-    if (!document.hidden || activeAlarm)
-        void refreshSession();
-}, 15000);
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden)
-        void refreshSession();
-});
+setInterval(() => { if (!document.hidden || activeAlarm)
+    void refreshSession(); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden)
+    void refreshSession(); });
 window.addEventListener("focus", () => void refreshSession());
 document.addEventListener("keydown", event => {
     if (event.key === "Escape" && $("sidebar").classList.contains("open") &&
